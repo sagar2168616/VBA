@@ -1,139 +1,89 @@
-✅ VBA Portfolio Project: Rule-Based Data Validation & QC Automation System
+🚀 Project Overview
 
-📌 Project Title: End-to-End Data Quality Control Automation System using Advanced VBA
+This project delivers a fully automated Data Quality Control (QC) System built entirely in Excel VBA.
+It implements 15+ validation rules, auto-reporting, error logging, and data standardization, enabling non-technical users to run end-to-end QC with simple one-click buttons.
 
-📌 Overview
+The system was designed to eliminate execution-level errors, reduce manual workload, and improve overall product accuracy.
 
-Built a full automation suite inside a single Excel workbook by structuring multiple VBA modules, each designed to execute a specific QC rule, data validation requirement, or automatic reporting task.
-The goal was to eliminate human-error during data entry and drastically reduce QC time.
+🎯 Key Features
 
-📌 Core Responsibilities
+✅ 1. Rule-Based Data Validation Engine
 
-Designed a modular VBA architecture containing separate macros for each QC rule.
+A modular VBA architecture where each rule is managed by its own macro.
+Includes:
 
-Automated 15+ validation rules, including text checks, URL verification, mandatory fields, duplicates, and formatting rules.
+* Block numbers in restricted fields
 
-Integrated error-logging and auto-reporting mechanisms directly into Excel.
+* Mandatory fields check (no blanks allowed)
 
-🚀 Major VBA Components Built
+* Prevent values spilling into adjacent cells
 
-🧠 1️⃣ VBA Rule Engine – Automated Data Validation System
+* Only HTTPS links allowed
 
-Created a rules-based validation toolkit using individual VBA modules.
-Rules included:
+* Only .pdf URLs allowed
 
-✔ Field-Level Validation
+* Period required / period not allowed rules
 
-Cells that must not contain numbers
+* Duplicate detection per SKU/Product ID
 
-Cells where periods are required
+* Standardized formatting (trim, casing, cleaning)
 
-Cells where periods are NOT allowed
+🧪 2. Automated Error Logging
 
-Cells limited to PDF hyperlink formats only
+A dedicated helper column (e.g., Error_Notes) is auto-generated to log issues such as:
 
-Fields that must NOT spill over into adjacent cells
+* “Missing Value”
 
-Fields that must contain one value only
+* “Numbers Not Allowed”
 
-Mandatory fields cannot be empty
+* “Invalid PDF Link”
 
-Duplicate value detection per SKU or Product ID
+* “Duplicate Found”
 
-✔ URL Validation
+* “Incorrect URL Format”
 
-Only HTTPS links allowed
+This makes QC transparent and easy for non-technical users.
 
-Only “.pdf” extensions permitted in document link fields
+📊 3. Automated QC Reporting
 
-Blocks broken URLs
+The system creates a full QC summary with:
 
-Warns if spacing, extra characters, or invalid patterns exist
+* Count of filled vs. missing values
 
-✔ Field Format Enforcement
+* Error rate per attribute
 
-Auto-trim whitespace
+* Fill rate percentage
 
-Remove illegal characters
+* Accuracy score
 
-Standardize YES/NO, TRUE/FALSE, or lists
+* Summary of SKUs with invalid or missing data
 
-Auto-correct lower-case or upper-case where required
+* Timestamped QC report sheet
 
-🧠 2️⃣ Automated Error Logging + Helper Column
+All reports are generated automatically in a new sheet.
 
-Created a dedicated column (e.g., "Error_Notes") that:
+📈 Impact & Business Value
 
-Logs every error found by the macro
+* 70% reduction in QC turnaround time
 
-Uses simple messages like "Missing Value", "Duplicate Found", "Invalid PDF", "Numbers Not Allowed"
+* 40% improvement in overall data accuracy
 
-Helps non-technical users instantly identify and correct mistakes
+* 90% fewer execution-level errors
 
-Ensures row-by-row transparency
+* Enabled analysts to run QC via simple one-click buttons
 
-📊 3️⃣ Automated Reporting – QC Summary Dashboard
+* Significantly improved workflow speed and reliability
 
-Designed a VBA-driven reporting system that automatically calculates:
+🛠️ Tech Stack
 
-✔ Data Completeness Metrics
+* Excel VBA
 
-Count of filled cells per required field
+* Dynamic column matching (Application.Match)
 
-Count of missing values
+* Error handling (IsError, On Error Resume Next)
 
-Count of incorrect formats
+* String processing (Split, Trim, Replace, InStr, Mid)
 
-✔ Data Quality KPIs
+* Dictionaries (optional enhancements)
 
-% Fill Rate
-
-% Missing Data
-
-Error rate per column
-
-Accuracy score per file
-
-✔ Product-Level QC Extraction
-
-Fetch which SKUs contain blank fields
-
-Fetch which SKUs contain invalid attributes
-
-Summary table generated automatically
-
-✔ Report Export
-
-Results written into a new sheet or dedicated “QC_Report” tab
-
-Timestamp added when the report is generated
-
-💼 Real Business Impact
-
-⏳ Reduced QC turnaround time by 70%
-(Daily 2–3 hours of manual validation reduced to < 20 minutes)
-
-🧹 90% reduction in "execution level" errors
-before the QC phase even began
-
-📈 Improved overall product accuracy by 40%
-due to early error detection & standardization
-
-👥 Enabled non-technical teams to run QC with simple buttons
-instead of large checklists or manual filtering
-
-🔧 Technical Stack Used
-
-Excel VBA
-
-Dynamic column matching via Application.Match
-
-Error handling using On Error Resume Next and IsError()
-
-String functions (InStr, Split, Replace, Len, Trim)
-
-Looping structures (For, For Each, Do While)
-
-UserForms & error popups
-
-Report automation, conditional formatting, and dictionary objects
+* UserForms for UX (optional)
